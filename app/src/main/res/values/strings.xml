@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">NewsApp</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_categories">Categories</string>
+
+    <string name="search_hint">Search news…</string>
+    <string name="retry_button">Retry</string>
+    <string name="loading_button">Download more</string>
+    <string name="error_server">Service temporarily unavailable</string>
+    <string name="no_connection">Check your internet connection</string>
+    <string name="unknown_error">Something went wrong. Please try again later</string>
+    <string name="news_empty">No news found</string>
+
+    <string name="cat_general">General</string>
+    <string name="cat_business">Business</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_science">Science</string>
+    <string name="cat_sports">Sports</string>
+    <string name="cat_technology">Technology</string>
+</resources>

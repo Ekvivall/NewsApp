@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">NewsApp</string>
+    <string name="nav_home">Головна</string>
+    <string name="nav_categories">Категорії</string>
+
+    <string name="search_hint">Пошук новин…</string>
+    <string name="retry_button">Спробувати ще</string>
+    <string name="loading_button">Завантажити ще</string>
+    <string name="error_server">Сервіс тимчасово недоступний</string>
+    <string name="no_connection">Перевірте з\'єднання з інтернетом</string>
+    <string name="unknown_error">Щось пішло не так. Спробуйте пізніше</string>
+    <string name="news_empty">Новин не знайдено</string>
+
+    <string name="cat_general">Всі</string>
+    <string name="cat_business">Бізнес</string>
+    <string name="cat_entertainment">Розваги</string>
+    <string name="cat_health">Здоров\'я</string>
+    <string name="cat_science">Наука</string>
+    <string name="cat_sports">Спорт</string>
+    <string name="cat_technology">Технології</string>
+</resources>
