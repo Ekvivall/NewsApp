@@ -24,7 +24,7 @@ class NewsRepositoryImpl @Inject constructor(
             config = PagingConfig(
                 pageSize = 20,
                 initialLoadSize = 20,
-                prefetchDistance = 10,
+                prefetchDistance = 10, // Start loading new ones when there are 10 items left
                 enablePlaceholders = false
             ), remoteMediator = NewsRemoteMediator(
                 category = category, apiService = apiService, newsDatabase = newsDatabase

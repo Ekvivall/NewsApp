@@ -1,6 +1,5 @@
 package com.ekvivall.news_app.data.repository
 
-import android.util.Log
 import androidx.paging.ExperimentalPagingApi
 import androidx.paging.LoadType
 import androidx.paging.PagingState
@@ -26,13 +25,15 @@ class NewsRemoteMediator(
     ): MediatorResult {
         return try {
             val loadKey = when (loadType) {
-                LoadType.REFRESH -> 1
-                LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true)
+                LoadType.REFRESH -> 1 // First load or swipe to refresh
+                LoadType.PREPEND -> return MediatorResult.Success(endOfPaginationReached = true) // not process scrolling up
                 LoadType.APPEND -> {
+                    // Scroll down: take the last element. If there is none, it is the first page.
                     val lastItem = state.lastItemOrNull()
                     if (lastItem == null) {
                         1
                     } else {
+                        // Calculate the number of the next page based on the number of pages loaded
                         state.pages.size + 1
                     }
                 }
@@ -46,6 +47,7 @@ class NewsRemoteMediator(
                 val articlesDto = response.body()?.articles ?: emptyList()
                 val endOfPaginationReached = articlesDto.isEmpty()
                 newsDatabase.withTransaction {
+                    // If this is a refresh, delete old data to show fresh data
                     if (loadType == LoadType.REFRESH) {
                         newsDatabase.articleDao().clearCategory(category)
                     }
